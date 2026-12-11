@@ -175,8 +175,8 @@ class Cli extends \Magento\Backend\App\Action implements HttpPostActionInterface
         if (!$this->_authorization->isAllowed('Magefan_Cli::admin')) {
             /* Users with no "Command Line Admin" access can run only an allowed command name, without arguments */
             $allowedCommands = array_filter(array_map('trim', $this->config->getNonAdminCommands() ?: []));
-            if (count($words) !== 1
-                || preg_match('/\s/', $words[0])
+            
+            if (preg_match('/\s/', $words[0])
                 || !in_array($words[0], $allowedCommands, true)
             ) {
                 throw new LocalizedException(__('You don\'t have permission to execute this command.'));
